@@ -606,44 +606,44 @@ else
             end
         end
 
-        % [num_rows,~]=size(cell_miti_list)
-        % color_set=plasma(num_rows);
-        % %%%%%%%%%%%%%%%%Original Linear Heat Map Color set
-        % f1=figure;
-        % for i=num_rows:-1:1
-        %     temp_latlon=cell_miti_list{i,1};
-        %     %geoplot(temp_latlon(:,1),temp_latlon(:,2),'o','Color',color_set(i,:))
-        %     geoscatter(temp_latlon(:,1),temp_latlon(:,2),10,color_set(i,:),'filled');
-        %     hold on;
-        % end
-        % h = colorbar;
-        % ylabel(h, 'Margin [dB]')
-        % colorbar_labels=cell2mat(cell_miti_list(:,3))
-        % num_labels=length(colorbar_labels)*2+1;
-        % cell_bar_label=cell(num_labels,1);
-        % counter=0;
-        % for miti_idx=2:2:num_labels
-        %     counter=counter+1;
-        %     if isnan(colorbar_labels(counter))
-        %         cell_bar_label{miti_idx}=strcat(num2str(colorbar_labels(counter)));
-        %     else
-        %         cell_bar_label{miti_idx}=strcat(num2str(colorbar_labels(counter)),'dB');
-        %     end
-        % end
-        % bar_tics=linspace(0,1,num_labels);
-        % h = colorbar('Location','eastoutside','Ticks',bar_tics,'TickLabels',cell_bar_label);
-        % colormap(f1,color_set)
-        % grid on;
-        % title({strcat('Mitigation Turnoff')})
-        % pause(0.1)
-        % %geobasemap landcover
-        % geobasemap streets-light%landcover
-        % f1.Position = [100 100 1200 900];
-        % pause(1)
-        % filename1=strcat('Miti_turnoff_',data_label1,'.png');
-        % %saveas(gcf,char(filename1))
-        % pause(1);
-        % %%%close(f1)
+        [num_rows,~]=size(cell_miti_list)
+        color_set=plasma(num_rows);
+        %%%%%%%%%%%%%%%%Original Linear Heat Map Color set
+        f1=figure;
+        for i=num_rows:-1:1
+            temp_latlon=cell_miti_list{i,1};
+            %geoplot(temp_latlon(:,1),temp_latlon(:,2),'o','Color',color_set(i,:))
+            geoscatter(temp_latlon(:,1),temp_latlon(:,2),10,color_set(i,:),'filled');
+            hold on;
+        end
+        h = colorbar;
+        ylabel(h, 'Margin [dB]')
+        colorbar_labels=cell2mat(cell_miti_list(:,3))
+        num_labels=length(colorbar_labels)*2+1;
+        cell_bar_label=cell(num_labels,1);
+        counter=0;
+        for miti_idx=2:2:num_labels
+            counter=counter+1;
+            if isnan(colorbar_labels(counter))
+                cell_bar_label{miti_idx}=strcat(num2str(colorbar_labels(counter)));
+            else
+                cell_bar_label{miti_idx}=strcat(num2str(colorbar_labels(counter)),'dB');
+            end
+        end
+        bar_tics=linspace(0,1,num_labels);
+        h = colorbar('Location','eastoutside','Ticks',bar_tics,'TickLabels',cell_bar_label);
+        colormap(f1,color_set)
+        grid on;
+        title({strcat('Mitigation Turnoff')})
+        pause(0.1)
+        %geobasemap landcover
+        geobasemap streets-light%landcover
+        f1.Position = [100 100 1200 900];
+        pause(1)
+        filename1=strcat('Miti_turnoff_21D_',data_label1,'_',num2str(point_idx),'.png');
+        saveas(gcf,char(filename1))
+        pause(1);
+        close(f1)
     end
     toc;
 end

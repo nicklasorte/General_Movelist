@@ -101,7 +101,7 @@ else
     end
     disp_TextArea_PastText(app,strcat('part2:parfor_randchunk_ml_rev1_mc_same: 102'))
 end
-disp_TextArea_PastText(app,strcat('part2:parfor_randchunk_ml_rev1_mc_same: 104'))
+disp_TextArea_PastText(app,strcat('part2:parfor_randchunk_ml_rev1_mc_same: 104'))  %%%%%Stop between 103 and 119
 %sub_array_agg_check_mc_dBm
 
 
@@ -112,7 +112,7 @@ sub_point_idx=array_rand_chunk_idx(chunk_idx);
 %%%%%%Check/Calculate path loss
 file_name_ml_turnoff_chunk=strcat('sub_',num2str(sub_point_idx),'_array_ml_mc_turnoff_',num2str(point_idx),'_',num2str(sim_number),'_',data_label1,'_',num2str(single_search_dist),'km.mat');
 [var_exist3_chunk]=persistent_var_exist_with_corruption(app,file_name_ml_turnoff_chunk);
-
+disp_TextArea_PastText(app,strcat('part2:parfor_randchunk_ml_rev1_mc_same: 115'))
 %%%%%%Check/Calculate path loss
 file_name_ml_turnoff_chunk_second=strcat('sub_',num2str(sub_point_idx),'_array_ml_mc_turnoff_secondary_',num2str(point_idx),'_',num2str(sim_number),'_',data_label1,'_',num2str(single_search_dist),'km.mat');
 [var_exist4_chunk]=persistent_var_exist_with_corruption(app,file_name_ml_turnoff_chunk_second);

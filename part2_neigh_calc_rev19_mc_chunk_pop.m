@@ -125,7 +125,8 @@ if ~isempty(zero_idx)==1
                     max_number_calc=ceil(log2(sim_radius_km))+3  %%%%%%%This assumes a 1km min_binaray_spacing and the 0 and max distance
                 else
                     %max_number_calc=sim_radius_km/min_binaray_spacing
-                    max_number_calc=(ceil(log2(sim_radius_km))+3)*num_ppts  %%%%%%%This assumes a 1km min_binaray_spacing and the 0 and max distance and that each distance search for a point is not applicable to the other points
+                    %%%%%%%%Where we decrement, it only matters about the distance
+                    max_number_calc=(ceil(log2(sim_radius_km))+3)%*num_ppts  %%%%%%%This assumes a 1km min_binaray_spacing and the 0 and max distance and that each distance search for a point is not applicable to the other points
                 end
                 disp_progress(app,strcat('Neighborhood Calc 1: Line 172: ', num2str(max_number_calc)))
                 disp_TextArea_PastText(app,strcat('part2_neigh_calc_rev19_mc_chunk_pop: 123'))
@@ -419,7 +420,7 @@ if ~isempty(zero_idx)==1
                             disp_progress(app,strcat('Neighborhood Calc Rev1 Line 325: Loading Aggregate Check in For Loop :',num2str(single_search_dist),'km'))
                             server_status_rev2(app,tf_server_status)
                             second_scrap_data=NaN(num_ppts,2); %%%%Aggregate, Move List Size
-                            for point_idx=1:1:num_ppts  %%%%%%%%This can be parfor
+                            for point_idx=1:1:num_ppts  %%%%%%%%This can't be parfor but we can randomize the point_idx for multi-server
                                 point_idx
                                 disp_TextArea_PastText(app,strcat('part2_neigh_calc_rev19_mc_chunk_pop: 410'))  %%%%Stops between 410 and 465 (inside the agg_check_parfor_chunk_man_azi_rev10_app(
                                 [array_agg_check_95,array_agg_check_mc_dBm]=agg_check_parfor_chunk_man_azi_rev10_app(app,agg_check_reliability,point_idx,sim_number,mc_size,radar_beamwidth,base_protection_pts,mc_percentile,on_list_bs,data_label1,reliability,norm_aas_zero_elevation_data,string_prop_model,single_search_dist,off_idx,min_azimuth,max_azimuth,custom_antenna_pattern,cell_aas_dist_data,cell_sim_data,sim_folder,parallel_flag,azimuth_step,tf_man_azi_step,tf_server_status);

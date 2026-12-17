@@ -656,7 +656,8 @@ if ~isempty(zero_idx)==1
                     if isempty(bs_inside_idx)
                         disp_TextArea_PastText(app,strcat('Error: Empty bs_inside_idx: Part0 Grid Points:',data_label1))
                         'need to fix the empty base station error'
-                        pause;
+                        %pause;
+                        bs_inside_idx=1;
                     end
 
                     %%%%%base_station_latlonheight(1:3,:)

@@ -158,10 +158,10 @@ else
         %%%%%%%%%%%%%%%%%This is where we break the mc_iter into chunks, like pathloss
 
         [hWaitbar_agg_chunks,hWaitbarMsgQueue_agg_chunks]= ParForWaitbarCreateMH_time('Agg Check Chunks: ',num_chunks);    %%%%%%% Create ParFor Waitbar, this one covers points and chunks
-        disp_TextArea_PastText(app,strcat('part2:agg_check_parfor_chunk_man_azi_rev10_app: Line 161'))
+        disp_TextArea_PastText(app,strcat('part2:agg_check_parfor_chunk_man_azi_rev10_app: Line 161')) 
         %%%%'This is where we create the chunks and do a parfor and then stitch together with a for loop'
         if parallel_flag==1
-            disp_TextArea_PastText(app,strcat('part2:agg_check_parfor_chunk_man_azi_rev10_app: Line 164'))
+            disp_TextArea_PastText(app,strcat('part2:agg_check_parfor_chunk_man_azi_rev10_app: Line 164'))  %%%%%%%%%%Error after 164. Last message with Line 164
             parfor chunk_idx=1:num_chunks  %%%%%%%%%Parfor                
                 parfor_randchunk_aggcheck_rev9_mc_same(app,agg_check_file_name,agg_dist_file_name,array_rand_chunk_idx,chunk_idx,point_idx,sim_number,data_label1,cell_aas_dist_data,array_bs_azi_data,radar_beamwidth,min_azimuth,max_azimuth,base_protection_pts,on_list_bs,cell_sim_chunk_idx,rand_seed1,agg_check_reliability,on_full_Pr_dBm,clutter_loss,custom_antenna_pattern,parallel_flag,single_search_dist,tf_man_azi_step,azimuth_step);
                 hWaitbarMsgQueue_agg_chunks.send(0);

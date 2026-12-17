@@ -45,7 +45,7 @@ else
     non_sort_bs_azimuth=azimuth(sim_pt(1),sim_pt(2),sim_array_list_bs(:,1),sim_array_list_bs(:,2));
 
 
-    [num_tx,~]=size(sim_array_list_bs);
+    [num_tx,~]=size(sim_array_list_bs)
     %tic;
     % temp_Pr_watts_azi=NaN(num_tx,num_sim_azi);
     % for azimuth_idx=1:1:num_sim_azi
@@ -105,6 +105,10 @@ else
     tic;
     [temp_Pr_watts_azi]=vector_pr_watts_azi_rev1(app,sim_array_list_bs,non_sort_bs_azimuth,temp_pr_dbm,custom_antenna_pattern,array_sim_azimuth);
     toc;
+    % size(sim_array_list_bs)
+    % size(temp_Pr_watts_azi)
+    % num_sim_azi
+    % 'check'
 % % %     Elapsed time is 0.459645 seconds.
 % % % Elapsed time is 0.006714 seconds.
 % size(temp_Pr_watts_azi)
@@ -147,9 +151,15 @@ else
 
         %%%%%%%%%%%Find the largest contributors for each azimuth
         [~,max_watts_idx]=max(temp_Pr_watts_azi);
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+        %%%%%%%%%%%NEED to make this max dimension specific.
+        %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
         %%%%%Only keep the unique idx of the contributors, since there might be duplications
         uni_max_watts_idx=unique(max_watts_idx);
+        if num_tx==1 %%%%%%There was an error with multiple azimuths and just 1 base station
+            uni_max_watts_idx=1;
+        end
 
         % % % %%%'Secondary search to see which idx has the largest decrease in the max aggregate '
         % % % num_uni_idx=length(uni_max_watts_idx);

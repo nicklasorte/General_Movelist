@@ -43,7 +43,7 @@ else
 end
 
 if any(isnan(monte_carlo_clutter_loss))
-    'NaN Error with monte_carlo_pr_dBm'; %#ok<NASGU>
+    'NaN Error with monte_carlo_pr_dBm'; 
     pause;
 end
 
